@@ -13,6 +13,10 @@ let currentLvl = 1;
 
 let username = "";
 let password = "";
+let loggedIn = false;
+let playerID = null;
+let cloudSaveTimeout = null;
+let isLoadingCloud = false;
 
 const numOfLevels = 4;
 
@@ -3249,14 +3253,45 @@ function openPanel(){
 function closePanel(){
   if (panelActive) togglePanel();
 }
+
+
+function getLocalProgress() {
+    const progress = [];
+
+    for (let i = 1; i <= numOfLevels; i++) {
+        const state = localStorage.getItem(`level${i}`);
+
+        if (state !== null) {
+            progress.push({
+                levelID: String(i),
+                state: JSON.parse(state)
+            });
+        }
+    }
+
+    return {
+        progress: progress,
+        maxLvl: Number(localStorage.getItem("maxLevel")) || 1,
+        stars: JSON.parse(localStorage.getItem("stars")) || []
+    };
+}
+
   
-workspace.addChangeListener(() => {
+workspace.addChangeListener((event) => {
   try{
     numBlocks = getStartBlock().getDescendants(true).filter(block => !block.isShadow()).length;
   } catch(e) {
     numBlocks = 0;
   } 
     blockCounter.textContent = `Blocks: ${numBlocks}`;
+
+    if (event.isUiEvent || !loggedIn || isLoadingCloud) return;
+
+    clearTimeout(cloudSaveTimeout);
+
+    cloudSaveTimeout = setTimeout(() => {
+        saveCloudProgress();
+    }, 1500);
 });
 
 function save(){
@@ -3274,14 +3309,102 @@ function load(){
     console.log("New Save", state);
     return;
   }
+  isLoadingCloud = true;
   workspace.clear();
      Blockly.serialization.workspaces.load(state, workspace);
   maxLvl = JSON.parse(localStorage.getItem("maxLevel"));
   if (maxLvl === null) maxLvl = 1;
   Level.assignStars(JSON.parse(localStorage.getItem("stars")));
+  isLoadingCloud = false;
 
  
 
+}
+
+
+async function saveCloudProgress() {
+    if (!loggedIn) return;
+
+    try {
+        const state = Blockly.serialization.workspaces.save(workspace);
+
+        const progressResponse = await fetch("/api/progress", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                levelID: String(currentLvl),
+                state: JSON.stringify(state),
+                data: null
+            })
+        });
+
+        const settingsResponse = await fetch("/api/settings", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                maxLvl: maxLvl,
+                stars: Level.getAllStars()
+            })
+        });
+
+        if (!progressResponse.ok || !settingsResponse.ok) {
+            throw new Error("Cloud save failed.");
+        }
+
+        console.log("Cloud progress saved!");
+    } catch (error) {
+        console.error("Cloud saving error:", error);
+    }
+}
+
+async function loadCloudProgress() {
+    try {
+        const progressResponse = await fetch("/api/progress");
+        const settingsResponse = await fetch("/api/settings");
+
+        if (!progressResponse.ok || !settingsResponse.ok) {
+            throw new Error("Could not load cloud progress.");
+        }
+
+        const progressData = await progressResponse.json();
+        const settingsData = await settingsResponse.json();
+
+        if (!progressData.success || !settingsData.success) {
+            throw new Error("Cloud progress returned an error.");
+        }
+
+        // Load each saved Blockly workspace.
+        for (const item of progressData.progress) {
+            localStorage.setItem(`level${item.level_id}`, item.state);
+        }
+
+        // Load player settings.
+        maxLvl = settingsData.settings.max_level;
+        const stars = JSON.parse(settingsData.settings.stars);
+
+        localStorage.setItem("maxLevel", maxLvl);
+        localStorage.setItem("stars", JSON.stringify(stars));
+
+        // Update the game's star data.
+        Level.assignStars(stars);
+
+        // Load the current level's workspace.
+        workspace.clear();
+
+        const state = JSON.parse(
+            localStorage.getItem(`level${currentLvl}`)
+        );
+
+        if (state !== null) {
+            Blockly.serialization.workspaces.load(state, workspace);
+        }
+
+        Level.updateLevelAvailability();
+
+        console.log("Cloud progress loaded!");
+    } catch (error) {
+        console.error("Cloud loading error:", error);
+    }
 }
 
 load();
@@ -3548,16 +3671,19 @@ function restartAnimation(el, animation) {
     const sessionData = await sessionResponse.json();
 
     if (!sessionData.loggedIn) {
-      alert("Login session could not be created.");
-      return;
+    alert("Login session could not be created.");
+    return;
     }
 
-console.log("Login successful! Player ID:", sessionData.playerID);
+    loggedIn = true;
+    playerID = sessionData.playerID;
 
-} catch (error) {
+      console.log("Login successful! Player ID:", playerID);
+      await loadCloudProgress();
+  } catch (error) {
     console.error("Login error:", error);
     alert("Could not connect to the server.");
-}
+  }
 }
   
 });
