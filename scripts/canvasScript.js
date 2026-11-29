@@ -3560,7 +3560,16 @@ new Tutorial(document.querySelector(".blocklyToolbox"), "This is the toolbox. Yo
 
 //Login Portal Stuff
 
-
+function updateLoginButton(){
+  const loginButton = document.querySelector(".LoginButton");
+  if (loggedIn) {
+    loginButton.textContent = "Log Out";
+    loginButton.classList.add("LogOut");
+  } else {
+    loginButton.textContent = "Log In";
+    loginButton.classList.remove("LogOut");
+  }
+}
 
 const loginPortal = {
   element: document.querySelector(".LoginPortal"),
@@ -3587,6 +3596,9 @@ window.addEventListener("click", (e)=>{
 loginPortal.settingsLoginButton.addEventListener("click", ()=>{
     loginPortal.element.style.display = "";
     loginPortalActive = true;
+
+    if (loggedIn) loggedIn = false;
+    updateLoginButton();
 });
 
 loginPortal.loginButton.addEventListener("click", ()=>{
@@ -3690,7 +3702,7 @@ async function cloudLoginIn(){
 } else{
    await cloudLoginIn();
 }
-  
+  updateLoginButton();
 });
 
 

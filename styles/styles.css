@@ -1141,3 +1141,8 @@ border: #181a2a 5px solid;
   border-color: #ffffff;
   transition: all 250ms ease-in;
 }
+
+.LogOut{
+  border-color: #ff0000;
+  color: #ff0e0e;
+}
