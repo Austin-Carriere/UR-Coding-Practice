@@ -3580,7 +3580,7 @@ function updateLoginButton(){
   if (loggedIn) {
     loginButton.textContent = "Log Out";
     loginButton.classList.add("LogOut");
-    usernameDisplay.textContent = loginPortal.UsernameTextBox.value.trim();
+    usernameDisplay.textContent = username;
   } else {
     loginButton.textContent = "Log In";
     loginButton.classList.remove("LogOut");
@@ -3669,6 +3669,7 @@ async function cloudLoginIn(){
 }
 
  loginPortal.confirmButton.addEventListener("click", async()=>{
+    password = loginPortal.PasswordTextBox.value;
   if (!loginPortal.element.classList.contains("LoginMode")) {
     const validUsername = loginPortal.UsernameTextBox.value.length >= 3;
     const validPassword = loginPortal.PasswordTextBox.value.length >= 3;
@@ -3679,8 +3680,7 @@ async function cloudLoginIn(){
       return;
     }
 
-    username = loginPortal.UsernameTextBox.value.trim();
-    password = loginPortal.PasswordTextBox.value;
+    
     restartAnimation(loginPortal.UsernameTextBox, "success 0.2s ease-in-out");
     restartAnimation(loginPortal.PasswordTextBox, "success 0.2s ease-in-out");
     try {
@@ -3690,7 +3690,7 @@ async function cloudLoginIn(){
             "Content-Type": "application/json"
         },
         body: JSON.stringify({
-            username: username,
+            username: loginPortal.UsernameTextBox.value.trim(),
             password: password
         })
     });
@@ -3702,6 +3702,7 @@ async function cloudLoginIn(){
         return;
     }
 
+    username = loginPortal.UsernameTextBox.value.trim();
     console.log("Account created successfully!");
     await cloudLoginIn();
 
