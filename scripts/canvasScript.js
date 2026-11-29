@@ -3597,8 +3597,12 @@ loginPortal.settingsLoginButton.addEventListener("click", ()=>{
     loginPortal.element.style.display = "";
     loginPortalActive = true;
 
-    if (loggedIn) loggedIn = false;
-    updateLoginButton();
+    if (loggedIn) {
+      loggedIn = false;
+      playerID = null;
+      updateLoginButton();
+    }
+    
 });
 
 loginPortal.loginButton.addEventListener("click", ()=>{
