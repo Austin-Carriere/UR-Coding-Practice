@@ -75,6 +75,12 @@ export async function onRequestPost({ request, env }) {
 
         const { maxLvl, stars } = await request.json();
 
+        console.log("Settings being saved:", {
+        maxLvl: maxLvl,
+        stars: Level.getAllStars(),
+        maxLvlType: typeof maxLvl
+        });
+
         if (
             !Number.isInteger(maxLvl) ||
             maxLvl < 1 ||
