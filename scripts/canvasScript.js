@@ -3562,12 +3562,15 @@ new Tutorial(document.querySelector(".blocklyToolbox"), "This is the toolbox. Yo
 
 function updateLoginButton(){
   const loginButton = document.querySelector(".LoginButton");
+  const usernameDisplay = document.querySelector(".usernameDisplay");
   if (loggedIn) {
     loginButton.textContent = "Log Out";
     loginButton.classList.add("LogOut");
+    usernameDisplay.textContent = username;
   } else {
     loginButton.textContent = "Log In";
     loginButton.classList.remove("LogOut");
+    usernameDisplay.textContent = "Not Signed In";
   }
 }
 
@@ -3594,13 +3597,13 @@ window.addEventListener("click", (e)=>{
 });
 
 loginPortal.settingsLoginButton.addEventListener("click", ()=>{
-    loginPortal.element.style.display = "";
-    loginPortalActive = true;
-
     if (loggedIn) {
       loggedIn = false;
       playerID = null;
       updateLoginButton();
+    } else {
+      loginPortal.element.style.display = "";
+      loginPortalActive = true;
     }
     
 });
