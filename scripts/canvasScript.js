@@ -3608,48 +3608,8 @@ function restartAnimation(el, animation) {
   el.style.animation = animation;
 }
 
- loginPortal.confirmButton.addEventListener("click", async()=>{
-  if (!loginPortal.element.classList.contains("LoginMode")) {
-    const validUsername = loginPortal.UsernameTextBox.value.length >= 3;
-    const validPassword = loginPortal.PasswordTextBox.value.length >= 3;
-
-    if (!validUsername || !validPassword){
-     (!validUsername ? restartAnimation(loginPortal.UsernameTextBox, "fail 0.2s ease-in-out") : restartAnimation(loginPortal.UsernameTextBox, "success 0.2s ease-in-out"));
-     (!validPassword ? restartAnimation(loginPortal.PasswordTextBox, "fail 0.2s ease-in-out") : restartAnimation(loginPortal.PasswordTextBox, "success 0.2s ease-in-out"));
-      return;
-    }
-
-    username = loginPortal.UsernameTextBox.value;
-    password = loginPortal.PasswordTextBox.value;
-    restartAnimation(loginPortal.UsernameTextBox, "success 0.2s ease-in-out");
-    restartAnimation(loginPortal.PasswordTextBox, "success 0.2s ease-in-out");
-    try {
-    const response = await fetch("/api/register", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-            username: username,
-            password: password
-        })
-    });
-
-    const data = await response.json();
-
-    if (!data.success) {
-        alert(data.error);
-        return;
-    }
-
-    console.log("Account created successfully!");
-
-} catch (error) {
-    console.error("Registration error:", error);
-    alert("Could not connect to the server.");
-}
-} else{
-    try {
+async function cloudLoginIn(){
+ try {
     const response = await fetch("/api/login", {
         method: "POST",
         headers: {
@@ -3685,6 +3645,51 @@ function restartAnimation(el, animation) {
     console.error("Login error:", error);
     alert("Could not connect to the server.");
   }
+}
+
+ loginPortal.confirmButton.addEventListener("click", async()=>{
+  if (!loginPortal.element.classList.contains("LoginMode")) {
+    const validUsername = loginPortal.UsernameTextBox.value.length >= 3;
+    const validPassword = loginPortal.PasswordTextBox.value.length >= 3;
+
+    if (!validUsername || !validPassword){
+     (!validUsername ? restartAnimation(loginPortal.UsernameTextBox, "fail 0.2s ease-in-out") : restartAnimation(loginPortal.UsernameTextBox, "success 0.2s ease-in-out"));
+     (!validPassword ? restartAnimation(loginPortal.PasswordTextBox, "fail 0.2s ease-in-out") : restartAnimation(loginPortal.PasswordTextBox, "success 0.2s ease-in-out"));
+      return;
+    }
+
+    username = loginPortal.UsernameTextBox.value.trim();
+    password = loginPortal.PasswordTextBox.value;
+    restartAnimation(loginPortal.UsernameTextBox, "success 0.2s ease-in-out");
+    restartAnimation(loginPortal.PasswordTextBox, "success 0.2s ease-in-out");
+    try {
+    const response = await fetch("/api/register", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            username: username,
+            password: password
+        })
+    });
+
+    const data = await response.json();
+
+    if (!data.success) {
+        alert(data.error);
+        return;
+    }
+
+    console.log("Account created successfully!");
+    await cloudLoginIn();
+
+} catch (error) {
+    console.error("Registration error:", error);
+    alert("Could not connect to the server.");
+}
+} else{
+   await cloudLoginIn();
 }
   
 });
