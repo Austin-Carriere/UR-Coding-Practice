@@ -3560,19 +3560,7 @@ new Tutorial(document.querySelector(".blocklyToolbox"), "This is the toolbox. Yo
 
 //Login Portal Stuff
 
-function updateLoginButton(){
-  const loginButton = document.querySelector(".LoginButton");
-  const usernameDisplay = document.querySelector(".usernameDisplay");
-  if (loggedIn) {
-    loginButton.textContent = "Log Out";
-    loginButton.classList.add("LogOut");
-    usernameDisplay.textContent = username;
-  } else {
-    loginButton.textContent = "Log In";
-    loginButton.classList.remove("LogOut");
-    usernameDisplay.textContent = "Not Signed In";
-  }
-}
+
 
 const loginPortal = {
   element: document.querySelector(".LoginPortal"),
@@ -3585,6 +3573,21 @@ const loginPortal = {
   settingsLoginButton: document.querySelector(".LoginButton"),
 }
 let loginPortalActive = false;
+
+function updateLoginButton(){
+  const loginButton = document.querySelector(".LoginButton");
+  const usernameDisplay = document.querySelector(".usernameDisplay");
+  if (loggedIn) {
+    loginButton.textContent = "Log Out";
+    loginButton.classList.add("LogOut");
+    usernameDisplay.textContent = loginPortal.UsernameTextBox.value.trim();
+  } else {
+    loginButton.textContent = "Log In";
+    loginButton.classList.remove("LogOut");
+    usernameDisplay.textContent = "Not Signed In";
+  }
+}
+
 window.addEventListener("click", (e)=>{
   const clickedInside = loginPortal.element.contains(e.target);
   const clickedToggle = loginPortal.settingsLoginButton.contains(e.target);
