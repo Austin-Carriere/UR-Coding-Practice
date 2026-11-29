@@ -77,7 +77,6 @@ export async function onRequestPost({ request, env }) {
 
         console.log("Settings being saved:", {
         maxLvl: maxLvl,
-        stars: Level.getAllStars(),
         maxLvlType: typeof maxLvl
         });
 

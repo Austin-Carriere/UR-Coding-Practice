@@ -3284,7 +3284,6 @@ workspace.addChangeListener((event) => {
     numBlocks = 0;
   } 
     blockCounter.textContent = `Blocks: ${numBlocks}`;
-  console.log(event.isUiEvent, !loggedIn, isLoadingCloud);
     if (event.isUiEvent || !loggedIn || isLoadingCloud) return;
 
     clearTimeout(cloudSaveTimeout);
