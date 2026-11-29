@@ -79,26 +79,23 @@ export async function onRequestPost({ request, env }) {
             );
         }
 
-        await env.DB.prepare(`
-            INSERT INTO level_progress (
-                player_id,
-                level_id,
-                completed,
-                state,
-                data,
-                updated_at
+       await env.DB.prepare(`
+        INSERT INTO level_progress (
+            player_id,
+            level_id,
+            state,
+            data,
+            updated_at
             )
-            VALUES (?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
+            VALUES (?, ?, ?, ?, CURRENT_TIMESTAMP)
             ON CONFLICT(player_id, level_id)
             DO UPDATE SET
-                completed = excluded.completed,
-                state = excluded.state,
-                data = excluded.data,
-                updated_at = CURRENT_TIMESTAMP
+        state = excluded.state,
+        data = excluded.data,
+        updated_at = CURRENT_TIMESTAMP
         `).bind(
             playerID,
             levelID,
-            completed ? 1 : 0,
             state ?? null,
             data ?? null
         ).run();
