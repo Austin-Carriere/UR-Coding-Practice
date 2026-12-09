@@ -3311,6 +3311,9 @@ function load(){
   isLoadingCloud = true;
   workspace.clear();
      Blockly.serialization.workspaces.load(state, workspace);
+     if (workspace.getAllBlocks().length === 0) {
+      workspace.newBlock("start_block"); 
+     }
   maxLvl = JSON.parse(localStorage.getItem("maxLevel"));
   if (maxLvl === null) maxLvl = 1;
   Level.assignStars(JSON.parse(localStorage.getItem("stars")));
