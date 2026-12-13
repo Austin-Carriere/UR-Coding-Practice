@@ -3680,6 +3680,7 @@ async function cloudLoginIn(){
 
     loggedIn = true;
     playerID = sessionData.playerID;
+    console.log("Username From Server:", sessionData.username);
     username = sessionData.username;
     updateLoginButton();
     console.log("Login successful! Player ID:", playerID);
