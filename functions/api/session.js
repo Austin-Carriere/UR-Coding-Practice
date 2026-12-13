@@ -22,10 +22,16 @@ export async function onRequestGet({ request, env }) {
         );
     }
 
+        const player = await env.DB
+        .prepare("SELECT username FROM players WHERE player_id = ?")
+        .bind(playerID)
+        .first();
+
     return Response.json({
         success: true,
         loggedIn: true,
-        playerID
+        playerID,
+        username: player?.username
     }, {
         headers: {
             "Cache-Control": "no-store"
