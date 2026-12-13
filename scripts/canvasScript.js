@@ -3593,6 +3593,7 @@ function updateLoginButton(){
   if (loggedIn) {
     loginButton.textContent = "Log Out";
     loginButton.classList.add("LogOut");
+    console.log("Username:", username);
     usernameDisplay.textContent = username;
   } else {
     loginButton.textContent = "Log In";
