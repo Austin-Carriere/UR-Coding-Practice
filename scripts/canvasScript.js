@@ -3300,15 +3300,16 @@ function save(){
   localStorage.setItem("stars", JSON.stringify(Level.getAllStars()))
   localStorage.setItem("currentLvl", currentLvl);
   localStorage.setItem("playerUUID", playerID);
-  localStorage.setItem("playerName", playerName);
+  localStorage.setItem("playerName", username);
   localStorage.setItem("loggedIn", loggedIn);
 }
 
 function load(){
   if (localStorage.getItem("loggedIn") === "true") {
     playerID = localStorage.getItem("playerUUID");
-    playerName = localStorage.getItem("playerName");
+    username = localStorage.getItem("playerName");
     loggedIn = true;
+    updateLoginButton();
   }
   Level.updateLevelAvailability();
   const state = JSON.parse(localStorage.getItem(`level${currentLvl}`));
