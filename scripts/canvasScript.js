@@ -3680,8 +3680,10 @@ async function cloudLoginIn(){
 
     loggedIn = true;
     playerID = sessionData.playerID;
-
-      console.log("Login successful! Player ID:", playerID);
+    username = sessionData.username;
+    updateLoginButton();
+    console.log("Login successful! Player ID:", playerID);
+    
       await loadCloudProgress();
   } catch (error) {
     console.error("Login error:", error);
