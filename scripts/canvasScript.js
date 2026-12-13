@@ -3415,6 +3415,7 @@ async function loadCloudProgress() {
         Level.updateLevelAvailability();
 
         console.log("Cloud progress loaded!");
+        loginPortal.element.style.display = "none";
     } catch (error) {
         console.error("Cloud loading error:", error);
     }
@@ -3589,15 +3590,21 @@ let loginPortalActive = false;
 
 function updateLoginButton(){
   const loginButton = document.querySelector(".LoginButton");
-  const usernameDisplay = document.querySelector(".usernameDisplay");
   if (loggedIn) {
     loginButton.textContent = "Log Out";
     loginButton.classList.add("LogOut");
-    console.log("Username:", username);
-    usernameDisplay.textContent = username;
-  } else {
+      } else {
     loginButton.textContent = "Log In";
     loginButton.classList.remove("LogOut");
+  }
+  updateUsernameDisplay();
+}
+
+function updateUsernameDisplay(){
+  const usernameDisplay = document.querySelector(".usernameDisplay");
+  if (loggedIn) {
+    usernameDisplay.textContent = username;
+  } else {
     usernameDisplay.textContent = "Not Signed In";
   }
 }
@@ -3682,7 +3689,7 @@ async function cloudLoginIn(){
   }
 }
 
- loginPortal.confirmButton.addEventListener("click", async()=>{
+loginPortal.confirmButton.addEventListener("click", async()=>{
     password = loginPortal.PasswordTextBox.value;
   if (!loginPortal.element.classList.contains("LoginMode")) {
     const validUsername = loginPortal.UsernameTextBox.value.length >= 3;
