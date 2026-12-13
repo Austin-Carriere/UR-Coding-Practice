@@ -3299,9 +3299,17 @@ function save(){
   localStorage.setItem("maxLevel", maxLvl);
   localStorage.setItem("stars", JSON.stringify(Level.getAllStars()))
   localStorage.setItem("currentLvl", currentLvl);
+  localStorage.setItem("playerUUID", playerID);
+  localStorage.setItem("playerName", playerName);
+  localStorage.setItem("loggedIn", loggedIn);
 }
 
 function load(){
+  if (localStorage.getItem("loggedIn") === "true") {
+    playerID = localStorage.getItem("playerUUID");
+    playerName = localStorage.getItem("playerName");
+    loggedIn = true;
+  }
   Level.updateLevelAvailability();
   const state = JSON.parse(localStorage.getItem(`level${currentLvl}`));
   if (state === null) {
@@ -3315,7 +3323,8 @@ function load(){
   if (maxLvl === null) maxLvl = 1;
   Level.assignStars(JSON.parse(localStorage.getItem("stars")));
   isLoadingCloud = false;
-
+  
+  
  
 
 }
