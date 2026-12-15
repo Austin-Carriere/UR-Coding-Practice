@@ -37,6 +37,7 @@ const lockCamImg = document.querySelector("#lockView img");
 const settingButton = document.querySelector(".settingsButton");
 const settingsMenu = document.querySelector("#SettingsMenu");
 const resetButton = document.querySelector(".resetButton");
+const tutorialButtonImage = document.querySelector(".tutorialButtonTaskbar img");
 const showArrowSetting = {
   selector: document.querySelector(".ShowArrow .selector"),
   options: document.querySelectorAll(".ShowArrow .option"),
@@ -2021,7 +2022,8 @@ window.addEventListener("keydown", (event) => {
   }
 });
 
-const tutorialButtonImage = document.querySelector(".tutorialButtonTaskbar img");
+
+
 document.querySelector(".tutorialButtonTaskbar").addEventListener("click", () => {
   if (tutorialActive) {
     Tutorial.deactivate();
@@ -3540,6 +3542,7 @@ class Tutorial{
 
   close(){
     this.element.style.display = "none";
+    tutorialButtonImage.src = "/images/Tutorial Icon.png";
   }
 
   createElement(){
